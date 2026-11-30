@@ -1,3 +1,4 @@
+//TODO: 1 create user class
 enum UserRole { resident, manager }
 
 class User {
@@ -5,7 +6,7 @@ class User {
   final String name;
   final UserRole role;
 
-  new({required this.id, required this.name, required this.role});
+  User({required this.id, required this.name, required this.role});
 
   
 }

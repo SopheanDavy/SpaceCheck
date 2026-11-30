@@ -1,9 +1,10 @@
+//TODO: 2 create check in class
 class CheckIn {
-  String id;
-  String userId;
-  String facilityId;
-  DateTime checkInAt;
-  DateTime? checkOutAt;
+  final String id; //id of record
+  final String userId; // who is inside
+  final String facilityId;//which room
+  final DateTime checkInAt; //when user enter
+  DateTime? checkOutAt; // null untill they check out
 
   CheckIn({
     required this.id,
