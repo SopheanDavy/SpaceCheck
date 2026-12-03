@@ -12,11 +12,11 @@ class User {
     if (cleanName.isEmpty) {
       throw ArgumentError("name is not should be empty");
     }
-    if (cleanName.length < 3) {
+    if (cleanName.length < minNameLength) {
       throw ArgumentError("name must at leas 3 characters");
     }
-    if (cleanName.length < 20) {
-      throw ArgumentError("Name must be under 20 characters");
+    if (cleanName.length > maxNameLength) {
+      throw ArgumentError("Name must be at most 20 characters");
     }
   }
 }

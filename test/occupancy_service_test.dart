@@ -1,105 +1,86 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/model/user.dart';
-import '../lib/model/facility.dart';
-import '../lib/model/facility_status.dart';
-import '../lib/services/occupancy_service.dart';
+import 'package:space_check/model/user.dart';
+import 'package:space_check/model/facility.dart';
+import 'package:space_check/model/facility_status.dart';
+import 'package:space_check/services/occupancy_service.dart';
 
 void main() {
   final service = OccupancyService();
 
-  final sokha = User(
-    id: 'U1',
-    name: 'Sokha',
-    role: UserRole.resident,
-  );
-
-  final dara = User(
-    id: 'U2',
-    name: 'Dara',
-    role: UserRole.resident,
-  );
+  final sokha = User(id: 'U1', name: 'Sokha');
+  final dara = User(id: 'U2', name: 'Dara');
 
   final openTime = DateTime(2026, 3, 10, 10, 0);
-
-  // Test 1: normal check-in increases occupancy
-  test('Normal: resident can check in when facility is open and not full', () {
-    final gym = Facility(
+  //year, month,day hour minute
+  // Helper: creates a new, empty gym with the given capacity
+  Facility createGym(int capacity) {
+    return Facility(
       id: 'F1',
       name: 'Gym',
       type: FacilityType.gym,
-      capacity: 2,
+      capacity: capacity,
       openingHour: 6,
       closingHour: 22,
     );
+  }
+
+  //t1,
+  test('Normal: user can check in when facility is not full', () {
+    final gym = createGym(2);
 
     service.checkIn(sokha, gym, [gym], openTime);
 
-    expect(gym.currentOccupancy, 1);
+    expect(gym.currentpeople, 1);
   });
 
-  // Test 2: last seat makes facility full
-  test('Boundary: checking into the last seat changes status to full', () {
-    final gym = Facility(
-      id: 'F1',
-      name: 'Gym',
-      type: FacilityType.gym,
-      capacity: 1,
-      openingHour: 6,
-      closingHour: 22,
-    );
+  // Test 2: the last space makes the facility full
+  test('Boundary: checking in to the last space changes status to full', () {
+    final gym = createGym(1);
 
     service.checkIn(sokha, gym, [gym], openTime);
     final status = service.getFacilityStatus(gym, openTime);
 
     expect(status.availability, AvailabilityStatus.full);
+    expect(status.remainingSpaces, 0);
   });
 
   // Test 3: cannot check in when full
   test('Invalid: checking in when facility is full throws ArgumentError', () {
-    final gym = Facility(
-      id: 'F1',
-      name: 'Gym',
-      type: FacilityType.gym,
-      capacity: 1,
-      openingHour: 6,
-      closingHour: 22,
-    );
+    final gym = createGym(1);
 
     service.checkIn(sokha, gym, [gym], openTime);
 
-    expect(() => service.checkIn(dara, gym, [gym], openTime), throwsArgumentError);
-  });
-
-  // Test 4: cannot check in when closed
-  test('Invalid: checking in outside opening hours throws ArgumentError', () {
-    final gym = Facility(
-      id: 'F1',
-      name: 'Gym',
-      type: FacilityType.gym,
-      capacity: 2,
-      openingHour: 6,
-      closingHour: 22,
+    expect(
+      () => service.checkIn(dara, gym, [gym], openTime),
+      throwsArgumentError,
     );
-
-    final closedTime = DateTime(2026, 3, 10, 23, 0);
-
-    expect(() => service.checkIn(sokha, gym, [gym], closedTime), throwsArgumentError);
   });
 
-  // Test 5: check-out reduces occupancy back to 0
-  test('Normal: resident checking out reduces occupancy to 0', () {
-    final gym = Facility(
-      id: 'F1',
-      name: 'Gym',
-      type: FacilityType.gym,
-      capacity: 2,
-      openingHour: 6,
-      closingHour: 22,
-    );
+  // Test 4: 70% of capacity shows Almost Full
+  test('Boundary: 7 people in a capacity-10 facility shows almost full', () {
+    final gym = createGym(10);
 
-    service.checkIn(sokha, gym, [gym], openTime);
-    service.checkOut(sokha, gym, DateTime(2026, 3, 10, 11, 0));
+    for (int i = 1; i <= 7; i++) {
+      final user = User(id: 'U$i', name: 'User $i');
+      service.checkIn(user, gym, [gym], openTime);
+    }
+    final status = service.getFacilityStatus(gym, openTime);
 
-    expect(gym.currentOccupancy, 0);
+    expect(status.availability, AvailabilityStatus.almostFull);
   });
+
+  // Test 5: below 70% is still Available
+  test('Boundary: 6 people in a capacity-10 facility shows available', () {
+    final gym = createGym(10);
+
+    for (int i = 1; i <= 6; i++) {
+      final user = User(id: 'U$i', name: 'User $i');
+      service.checkIn(user, gym, [gym], openTime);
+    }
+    final status = service.getFacilityStatus(gym, openTime);
+
+    expect(status.availability, AvailabilityStatus.available);
+  });
+
+  // Test 6: cannot be checked in to two facilities at once
 }

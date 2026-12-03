@@ -58,6 +58,10 @@ class OccupancyService {
         'You are already checked in.letcheck out first.',
       );
     }
+    if (facility.isFull) {
+      throw ArgumentError('Facility is full.');
+    }
+
     // Make a unique ID
     int nextNumber = facility.checkIns.length + 1;
     String newId = '${facility.id}-C$nextNumber';
