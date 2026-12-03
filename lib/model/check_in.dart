@@ -23,9 +23,7 @@ class CheckIn {
 }
 
   void complete(DateTime checkOutTime) {
-    if (checkOutTime.isBefore(checkInAt)) {
-      throw ArgumentError("check out can not be before check in time.");
-    }
+  
     checkOutAt = checkOutTime;
   }
 }
