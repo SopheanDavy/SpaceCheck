@@ -1,4 +1,3 @@
-//TODO: 3
 import 'booking.dart';
 import 'check_in.dart';
 
@@ -11,11 +10,9 @@ class Facility {
   int capacity;
   int openingHour;
   int closingHour;
-  final bool isBookable;
-  final int unitCount;
 
-  final List<CheckIn> checkIns;
-  final List<Booking> bookings;
+  final List<CheckIn> checkIns = [];
+  final List<Booking> bookings = [];
 
   Facility({
     required this.id,
@@ -24,17 +21,10 @@ class Facility {
     required this.capacity,
     required this.openingHour,
     required this.closingHour,
+  });
 
-    this.isBookable = false,
-    this.unitCount = 1,
-
-    List<CheckIn>? checkIns,
-    List<Booking>? bookings,
-  }) 
-  : checkIns =checkIns ??[], // allow passing existing lists from outside, this is Aggregation
-    bookings = bookings ?? [];
-
-  int get currentOccupancy {
+  // Count how many people are inside
+  int get currentpeople {
     int count = 0;
     for (var checkIn in checkIns) {
       if (checkIn.isActive) {
@@ -44,16 +34,9 @@ class Facility {
     return count;
   }
 
-  bool isOpenAt(DateTime time) {
-    if (time.hour >= openingHour && time.hour < closingHour) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-
+  // Is the facility full?
   bool get isFull {
-    if (currentOccupancy >= capacity) {
+    if (currentpeople >= capacity) {
       return true;
     }
     return false;

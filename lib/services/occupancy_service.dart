@@ -5,7 +5,7 @@ import '../model/check_in.dart';
 
 class OccupancyService {
   FacilityStatus getFacilityStatus(Facility facility, DateTime now) {
-    final occupancy = facility.currentOccupancy;
+    final occupancy = facility.currentpeople;
 
     int remaining = facility.capacity - occupancy;
     if (remaining < 0) {
@@ -13,9 +13,7 @@ class OccupancyService {
     }
 
     AvailabilityStatus status;
-    if (!facility.isOpenAt(now)) {
-      status = AvailabilityStatus.closed;
-    } else if (facility.isFull) {
+    if (facility.isFull) {
       status = AvailabilityStatus.full;
     } else if (occupancy >= facility.capacity * 0.7) {
       status = AvailabilityStatus.almostFull;
