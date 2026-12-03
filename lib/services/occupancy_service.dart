@@ -4,8 +4,11 @@ import '../model/user.dart';
 import '../model/check_in.dart';
 
 class OccupancyService {
+  final double almostFullRatio = 0.7;
+
+  // Calculate the status shown on FacilityStatusCard
   FacilityStatus getFacilityStatus(Facility facility, DateTime now) {
-    final occupancy = facility.currentpeople;
+    int occupancy = facility.currentpeople;
 
     int remaining = facility.capacity - occupancy;
     if (remaining < 0) {
@@ -15,7 +18,8 @@ class OccupancyService {
     AvailabilityStatus status;
     if (facility.isFull) {
       status = AvailabilityStatus.full;
-    } else if (occupancy >= facility.capacity * 0.7) {
+    } else if (occupancy >= facility.capacity * almostFullRatio) {
+      //limit(19) * 70% = .. and to compare with now
       status = AvailabilityStatus.almostFull;
     } else {
       status = AvailabilityStatus.available;
@@ -30,7 +34,7 @@ class OccupancyService {
     );
   }
 
-  // avoid double checkIn for one user(they forgot to check out )
+  // Find the user's active check-in in any facility
   CheckIn? findActiveCheckIn(User user, List<Facility> allFacilities) {
     for (var facility in allFacilities) {
       for (var checkIn in facility.checkIns) {
@@ -42,35 +46,31 @@ class OccupancyService {
     return null;
   }
 
-  // who,     where, and        when:
+  // Who, where, when
   CheckIn checkIn(
     User user,
     Facility facility,
     List<Facility> allFacilities,
     DateTime now,
   ) {
-    if (user.role != UserRole.resident) {
-      throw ArgumentError('Only resident can check in');
-    }
-    if (!facility.isOpenAt(now)) {
-      throw ArgumentError("facility is closed");
-    }
-    if (facility.isFull) {
-      throw ArgumentError("Facility is full");
-    }
     if (findActiveCheckIn(user, allFacilities) != null) {
-      throw ArgumentError("You already check in, please check out first");
-    } //How many check-in records this facility already has
-    final newcheckIn = CheckIn(
-      id: 'C${facility.checkIns.length + 1}',
+      throw ArgumentError(
+        'You are already checked in.letcheck out first.',
+      );
+    }
+    // Make a unique ID
+    int nextNumber = facility.checkIns.length + 1;
+    String newId = '${facility.id}-C$nextNumber';
+
+    CheckIn newCheckIn = CheckIn(
+      id: newId,
       userId: user.id,
       facilityId: facility.id,
       checkInAt: now,
     );
 
-    //final newCheckIn = CheckIn(user, facility, allFacilities, now);
-    facility.checkIns.add(newcheckIn);
-    return newcheckIn;
+    facility.checkIns.add(newCheckIn);
+    return newCheckIn;
   }
 
   CheckIn checkOut(User user, Facility facility, DateTime now) {
@@ -80,6 +80,6 @@ class OccupancyService {
         return checkIn;
       }
     }
-    throw ArgumentError("You're not checked in to this facility ");
+    throw ArgumentError('You are not checked in to this facility.');
   }
 }
