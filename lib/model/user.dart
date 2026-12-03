@@ -21,4 +21,3 @@ class User {
   }
 }
 
-//for error name
