@@ -10,7 +10,7 @@ class OccupancyService {
   FacilityStatus getFacilityStatus(Facility facility, DateTime now) {
     int occupancy = facility.currentpeople;
 
-    int remaining = facility.capacity - occupancy;
+    int remaining = facility.capacity- occupancy;
     if (remaining < 0) {
       remaining = 0;
     }
@@ -34,7 +34,7 @@ class OccupancyService {
     );
   }
 
-  // Find the user's active check-in in any facility
+  // Find the user's active checkin in any facility
   CheckIn? findActiveCheckIn(User user, List<Facility> allFacilities) {
     for (var facility in allFacilities) {
       for (var checkIn in facility.checkIns) {
