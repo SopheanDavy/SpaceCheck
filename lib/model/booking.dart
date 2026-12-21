@@ -1,13 +1,13 @@
 //TODO: 3
-
-enum BookingStatus { active, cancelled, completed }
+import 'time_slot.dart';
+enum BookingStatus { active, cancelled }
 
 class Booking {
   final String id;
   final String userId;
   final String facilityId;
   final DateTime startTime;
-  final DateTime endTime;
+  final TimeSlot timeSlot;
   BookingStatus status;
 
   Booking({
@@ -15,7 +15,13 @@ class Booking {
     required this.userId,
     required this.facilityId,
     required this.startTime,
-    required this.endTime,
-    this.status=BookingStatus.active
+    required this.timeSlot,
+    this.status = BookingStatus.active,
   });
+
+  bool get isActive => status == BookingStatus.active;
+
+  void cancel() {
+    status = BookingStatus.cancelled;
+  }
 }
