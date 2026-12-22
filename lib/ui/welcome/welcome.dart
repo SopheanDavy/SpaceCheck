@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:space_check/ui/profile/profile.dart';
+
+import '../widge/next_button.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -31,7 +34,7 @@ class WelcomeScreen extends StatelessWidget {
 
             const SizedBox(height: 32),
 
-            // 2. Title
+            //Title
             const Text(
               'Welcome To SpaceCheck',
               textAlign: TextAlign.center,
@@ -45,7 +48,7 @@ class WelcomeScreen extends StatelessWidget {
 
             const SizedBox(height: 12),
 
-            // 3. Subtitle
+            //Subtitle
             const Text(
               'Reserve badminton courts, study rooms,\nand community facilities with ease.',
               textAlign: TextAlign.center,
@@ -58,37 +61,22 @@ class WelcomeScreen extends StatelessWidget {
 
             const Spacer(flex: 3),
 
-            // 4. Center-Aligned Circular Action Button
-            GestureDetector(
+            //Center-Aligned Circular Action Button
+            NextButton(
+              'Let Start',
               onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Navigating to Select Profile...'),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SelectUserScreen(), // Your Profile/Select User screen
                   ),
                 );
               },
-
-              child: Container(
-                width: 200,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: const Color.fromARGB(255, 22, 88, 163),
-                  borderRadius: BorderRadius.circular(40),
-                ),
-                child: const Icon(
-                  Icons.arrow_forward_rounded,
-                  color: Colors.white,
-                  size: 34,
-                ),
-                
-              ),
-              
+              icon: Icons.arrow_right_alt,
             ),
-            const SizedBox(height: 45,)
+            const SizedBox(height: 45),
           ],
-        
         ),
-        
       ),
     );
   }

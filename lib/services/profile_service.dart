@@ -1,20 +1,31 @@
 import '../model/user.dart';
 
 class ProfileService {
-  final List<User> users =[];
+  ProfileService({List<User>? initialUsers})
+    : users = List.of(initialUsers ?? <User>[]);
+
+  final List<User> users;
+
   User createProfile(String name, {String roomNumber = ''}) {
-    String cleanName = name.trim();
-    // Check that the name is not already used
-    for (var user in users) {
-      if (user.name.toLowerCase() == cleanName.toLowerCase()) {
-        throw ArgumentError('This name is already has');
-      }
+    final cleanName = name.trim();
+    final cleanRoomNumber = roomNumber.trim();
+
+    if (cleanName.isEmpty) {
+      throw ArgumentError('Name cannot be empty.');
     }
-    // The User constructor 
-    User newUser = User(
+
+    if (cleanRoomNumber.isEmpty) {
+      throw ArgumentError('Room number cannot be empty.');
+    }
+
+    if (users.any((user) => user.name.toLowerCase() == cleanName.toLowerCase())) {
+      throw ArgumentError('A profile with this name already exists.');
+    }
+
+    final newUser = User(
       id: 'U${users.length + 1}',
       name: cleanName,
-      roomNumber: roomNumber,
+      roomNumber: cleanRoomNumber,
     );
 
     users.add(newUser);

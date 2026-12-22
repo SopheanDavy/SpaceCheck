@@ -1,20 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:space_check/ui/welcome.dart';
+import 'ui/welcome/welcome.dart';
+
 void main() {
-  runApp(const SpaceCheckApp());
-}
-
-class SpaceCheckApp extends StatelessWidget {
-  const SpaceCheckApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'SpaceCheck',
+  runApp(
+    const MaterialApp(
       debugShowCheckedModeBanner: false,
-      
-      home: const WelcomeScreen(),
-    );
-  }
+      home: WelcomeScreen(), 
+    ),
+  );
 }
