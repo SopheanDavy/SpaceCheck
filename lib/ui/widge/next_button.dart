@@ -14,7 +14,7 @@ class NextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ElevatedButton.icon(
-      icon: Icon(icon ?? Icons.arrow_forward_rounded),
+      
       label: Text(label),
       onPressed: onTap,
       style: ElevatedButton.styleFrom(

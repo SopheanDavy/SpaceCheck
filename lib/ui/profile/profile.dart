@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-
-import '../../data/sample_data.dart';
 import '../../model/user.dart';
 import '../../services/profile_service.dart';
+import 'create_profile_form.dart';
 
 class SelectUserScreen extends StatefulWidget {
   const SelectUserScreen({super.key});
@@ -12,9 +11,7 @@ class SelectUserScreen extends StatefulWidget {
 }
 
 class _SelectUserScreenState extends State<SelectUserScreen> {
-  final ProfileService _profileService = ProfileService(
-    initialUsers: SampleData().sampleUsers,
-  );
+  final ProfileService _profileService = ProfileService();
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +22,7 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
         backgroundColor: const Color.fromARGB(255, 102, 156, 233),
         title: const Row(
           children: [
-            Icon(Icons.apartment_rounded, color: Colors.white),
+            Icon(Icons.home, color: Colors.white),
             SizedBox(width: 10),
             Text(
               'SpaceCheck',
@@ -39,7 +36,7 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
       ),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 450),
+          constraints: const BoxConstraints(maxWidth: 750),
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 24,
@@ -48,32 +45,26 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Select your profile',
+                const Text(                 
+                  'Let choose your profile',
                   style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 28,
+                    
                     color: Color.fromARGB(255, 248, 249, 250),
                   ),
                 ),
                 const SizedBox(height: 10),
                 const Text(
-                  'Choose your account to continue',
+                  'Choose your account',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.white,
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 30),
+
                 Expanded(
-                  child: _profileService.users.isEmpty
-                      ? const Center(
-                          child: Text(
-                            'No profiles available yet',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        )
-                      : ListView.builder(
+                  child: ListView.builder(
                           itemCount: _profileService.users.length,
                           itemBuilder: (context, index) {
                             final user = _profileService.users[index];
@@ -84,26 +75,25 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
                           },
                         ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 35),
+
                 Center(
                   child: Column(
                     children: [
                       const Text(
-                        'New user?',
+                        'New user',
                         style: TextStyle(
                           fontSize: 14,
                           color: Colors.white,
                         ),
                       ),
                       const SizedBox(height: 8),
+
                       OutlinedButton.icon(
                         onPressed: _showAddUserDialog,
-                        icon: const Icon(
-                          Icons.person_add_alt_1,
-                          color: Colors.white,
-                        ),
+                        
                         label: const Text(
-                          'Create new profile',
+                          'Let create new profile',
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
@@ -144,21 +134,11 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
           horizontal: 16,
           vertical: 6,
         ),
-        leading: CircleAvatar(
-          backgroundColor: const Color(0xFFDCFCE7),
-          child: Text(
-            user.name.isEmpty ? '?' : user.name[0].toUpperCase(),
-            style: const TextStyle(
-              color: Color(0xFF16A34A),
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
+      
         title: Text(
           user.name,
           style: const TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.bold,
             color: Color(0xFF1E293B),
           ),
         ),
@@ -187,56 +167,23 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
     );
   }
 
-  Future<void> _showAddUserDialog() async {
-    final nameController = TextEditingController();
-    final roomController = TextEditingController();
+  
+void _showAddUserDialog() async {
+  final User? newUser = await showModalBottomSheet<User>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (context) => const CreateProfileForm(),
+  );
 
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Create Profile'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: nameController,
-              decoration: const InputDecoration(labelText: 'Full Name'),
-            ),
-            TextField(
-              controller: roomController,
-              decoration: const InputDecoration(
-                labelText: 'Room Number (e.g. Room 102)',
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              try {
-                _profileService.createProfile(
-                  nameController.text,
-                  roomNumber: roomController.text,
-                );
-                setState(() {});
-                Navigator.pop(dialogContext);
-              } on ArgumentError catch (error) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(error.message.toString())),
-                );
-              }
-            },
-            child: const Text('Add'),
-          ),
-        ],
-      ),
+  if (newUser == null) return;
+
+  setState(() {
+    _profileService.createProfile(
+      newUser.name,
+      roomNumber: newUser.roomNumber,
     );
+  });
+}
 
-    nameController.dispose();
-    roomController.dispose();
-  }
 }

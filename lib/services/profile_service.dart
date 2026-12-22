@@ -1,8 +1,8 @@
+import '../data/sample_data.dart';
 import '../model/user.dart';
 
 class ProfileService {
-  ProfileService({List<User>? initialUsers})
-    : users = List.of(initialUsers ?? <User>[]);
+  ProfileService() : users = List.of(SampleData.sampleUsers);
 
   final List<User> users;
 
