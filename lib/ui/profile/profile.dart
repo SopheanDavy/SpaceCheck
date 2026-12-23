@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../model/user.dart';
 import '../../services/profile_service.dart';
 import 'create_profile_form.dart';
+import '../home/home_screen.dart';
 
 class SelectUserScreen extends StatefulWidget {
   const SelectUserScreen({super.key});
@@ -49,11 +50,12 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
                   'Let choose your profile',
                   style: TextStyle(
                     fontSize: 28,
-                    
+
                     color: Color.fromARGB(255, 248, 249, 250),
                   ),
                 ),
                 const SizedBox(height: 10),
+
                 const Text(
                   'Choose your account',
                   style: TextStyle(
@@ -123,18 +125,14 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
   }
 
   Widget _buildUserCard(User user) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        side: const BorderSide(color: Color(0xFFE2E8F0)),
       ),
+      clipBehavior: Clip.antiAlias,
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 6,
-        ),
-      
         title: Text(
           user.name,
           style: const TextStyle(
@@ -143,7 +141,7 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
           ),
         ),
         subtitle: Text(
-          user.roomNumber,
+          'Room: ${user.roomNumber}',
           style: const TextStyle(
             fontSize: 13,
             color: Color(0xFF64748B),
@@ -155,11 +153,10 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
           color: Color(0xFF94A3B8),
         ),
         onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                'Logged in as ${user.name} (${user.roomNumber})',
-              ),
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => HomeScreen(currentUser: user),
             ),
           );
         },
@@ -178,12 +175,7 @@ void _showAddUserDialog() async {
 
   if (newUser == null) return;
 
-  setState(() {
-    _profileService.createProfile(
-      newUser.name,
-      roomNumber: newUser.roomNumber,
-    );
-  });
+  setState(() {});
 }
 
 }

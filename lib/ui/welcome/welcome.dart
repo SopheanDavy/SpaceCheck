@@ -25,7 +25,6 @@ class WelcomeScreen extends StatelessWidget {
             children: [
               const Spacer(flex: 2),
 
-              //app Icon Container
               Container(
                 width: 100,
                 height: 100,
@@ -68,18 +67,17 @@ class WelcomeScreen extends StatelessWidget {
 
               const Spacer(flex: 3),
 
-              //Center-Aligned Circular Action Button
               NextButton(
                 'Let Start',
                 onTap: () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const SelectUserScreen(), // Your Profile/Select User screen
+                      builder: (context) => const SelectUserScreen(),
                     ),
                   );
                 },
-            
+
               ),
               const SizedBox(height: 45),
             ],

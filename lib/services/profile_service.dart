@@ -1,12 +1,25 @@
+// lib/services/profile_service.dart
 import '../data/sample_data.dart';
 import '../model/user.dart';
 
 class ProfileService {
-  ProfileService() : users = List.of(SampleData.sampleUsers);
+  static final ProfileService _instance = ProfileService._internal();
+  factory ProfileService() => _instance;
+  ProfileService._internal() : users = List.of(SampleData.sampleUsers);
 
   final List<User> users;
 
-  User createProfile(String name, {String roomNumber = ''}) {
+  bool isRoomNumberAvailable(String roomNumber) {
+    final cleanRoomNumber = roomNumber.trim();
+    return cleanRoomNumber.isNotEmpty &&
+        !users.any(
+          (user) =>
+              user.roomNumber.trim().toLowerCase() ==
+              cleanRoomNumber.toLowerCase(),
+        );
+  }
+
+  User createProfile(String name, {required String roomNumber}) {
     final cleanName = name.trim();
     final cleanRoomNumber = roomNumber.trim();
 
@@ -15,11 +28,11 @@ class ProfileService {
     }
 
     if (cleanRoomNumber.isEmpty) {
-      throw ArgumentError('Room number cannot be empty.');
+      throw ArgumentError('Room ID cannot be empty.');
     }
 
-    if (users.any((user) => user.name.toLowerCase() == cleanName.toLowerCase())) {
-      throw ArgumentError('A profile with this name already exists.');
+    if (!isRoomNumberAvailable(cleanRoomNumber)) {
+      throw ArgumentError('A profile with this room ID already exists.');
     }
 
     final newUser = User(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../model/user.dart';
+import '../../services/profile_service.dart';
 
 class CreateProfileForm extends StatefulWidget {
   const CreateProfileForm({super.key});
@@ -10,9 +11,10 @@ class CreateProfileForm extends StatefulWidget {
 }
 
 class _CreateProfileFormState extends State<CreateProfileForm> {
+  final _formKey = GlobalKey<FormState>();
+  final ProfileService _profileService = ProfileService();
   String userName = '';
   String roomNumber = '';
-  String userId = '';
 
   void onNameChanged(String value) {
     setState(() {
@@ -30,13 +32,15 @@ class _CreateProfileFormState extends State<CreateProfileForm> {
       userName.trim().isNotEmpty && roomNumber.trim().isNotEmpty;
 
   void onCreate() {
-    final newUser = User(
-      id: userId.toString(),
-      name: userName.trim(),
-      roomNumber: roomNumber.trim(),
-    );
+    if (!_formKey.currentState!.validate()) return;
 
-    Navigator.pop<User>(context, newUser);
+    
+      final newUser = _profileService.createProfile(
+        userName,
+        roomNumber: roomNumber,
+      );
+      Navigator.pop<User>(context, newUser);
+    
   }
 
   void onCancel() {
@@ -48,61 +52,74 @@ class _CreateProfileFormState extends State<CreateProfileForm> {
     return Container(
       height: MediaQuery.of(context).size.height * 0.95,
       decoration: const BoxDecoration(
-        color: Color.fromARGB(255, 255, 255, 255),
+        color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              'Create a new profile',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 0, 0, 0),
-              ),
-            ),
-
-            const SizedBox(height: 15),
-
-            TextField(
-              style: const TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
-              decoration: const InputDecoration(
-                labelText: 'Full Name',
-                labelStyle: TextStyle(color: Color.fromARGB(179, 0, 0, 0)),
-              ),
-              onChanged: onNameChanged,
-            ),
-
-            const SizedBox(height: 10),
-
-            TextField(
-              style: const TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
-              decoration: const InputDecoration(
-                labelText: 'Room Number',
-                labelStyle: TextStyle(color: Color.fromARGB(179, 0, 0, 0)),
-              ),
-              onChanged: onRoomChanged,
-            ),
-
-            const Spacer(),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(onPressed: onCancel, child: const Text('Cancel')),
-
-                const SizedBox(width: 10),
-
-                ElevatedButton(
-                  onPressed: isFormValid ? onCreate : null,
-                  child: const Text('Create'),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'Create a new profile',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
                 ),
-              ],
-            ),
-          ],
+              ),
+
+              const SizedBox(height: 15),
+
+              TextFormField(
+                style: const TextStyle(color: Colors.black),
+                decoration: const InputDecoration(
+                  labelText: 'Full Name',
+                  labelStyle: TextStyle(color: Colors.black),
+                ),
+
+                onChanged: onNameChanged,
+              ),
+
+              const SizedBox(height: 10),
+
+              TextFormField(
+                style: const TextStyle(color: Colors.black),
+                decoration: const InputDecoration(
+                  labelText: 'Room ID',
+                  labelStyle: TextStyle(color: Colors.black),
+                ),
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                validator: (value) {
+                  final roomId = value?.trim() ?? '';
+              
+                  if (!_profileService.isRoomNumberAvailable(roomId)) {
+                    return 'This room ID is already in use.';
+                  }
+                  return null;
+                },
+                onChanged: onRoomChanged,
+              ),
+
+              const Spacer(),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(onPressed: onCancel, child: const Text('Cancel')),
+
+                  const SizedBox(width: 10),
+
+                  ElevatedButton(
+                    onPressed: isFormValid ? onCreate : null,
+                    child: const Text('Create'),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
