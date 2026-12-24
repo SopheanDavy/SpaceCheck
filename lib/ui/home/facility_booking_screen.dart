@@ -20,6 +20,7 @@ class FacilityBookingScreen extends StatefulWidget {
 }
 
 class _FacilityBookingScreenState extends State<FacilityBookingScreen> {
+  //2 states
   DateTime _selectedDate = DateTime.now();
   int? _selectedSlot;
 

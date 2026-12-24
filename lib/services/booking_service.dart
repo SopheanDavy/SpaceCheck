@@ -18,7 +18,7 @@ class BookingService {
     required User user,
     required String facilityName,
     required String date,
-    required String timeSlotLabel,
+    required String timeSlotLabel, 
     String unitName = 'Court 1',
   }) {
     final bookingDate = _parseDate(date);

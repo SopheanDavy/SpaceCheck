@@ -134,6 +134,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
   // Booking Card Widget
   Widget _buildBookingCard(Booking booking) {
+    //connect wiht booking model is active
     final bool isActive = booking.isActive;
 
     return Container(
