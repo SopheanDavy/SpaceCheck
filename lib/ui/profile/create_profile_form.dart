@@ -34,7 +34,6 @@ class _CreateProfileFormState extends State<CreateProfileForm> {
   void onCreate() {
     if (!_formKey.currentState!.validate()) return;
 
-    
       final newUser = _profileService.createProfile(
         userName,
         roomNumber: roomNumber,

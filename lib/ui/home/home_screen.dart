@@ -163,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           const SizedBox(height: 8),
-
+      // for progress bar
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: LinearProgressIndicator(
@@ -193,7 +193,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: isFull ?  const Color.fromARGB(255, 255, 255, 255) :  Colors.black,
+                    color: isFull ?   Colors.white :  Colors.black,
                   ),
                 ),
               ),

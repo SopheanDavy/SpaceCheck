@@ -3,7 +3,10 @@ import '../data/sample_data.dart';
 import '../model/user.dart';
 
 class ProfileService {
+  //Singleton ,Only ONE object of this class exists in the whole app.
+                                           //create it by calling the private constructor _internal()
   static final ProfileService _instance = ProfileService._internal();
+  //A factory constructor is special. It does not have to make a new object. It can return an old one.
   factory ProfileService() => _instance;
   ProfileService._internal() : users = List.of(SampleData.sampleUsers);
 
