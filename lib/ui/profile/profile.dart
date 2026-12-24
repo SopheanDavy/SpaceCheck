@@ -133,6 +133,7 @@ class _SelectUserScreenState extends State<SelectUserScreen> {
       ),
       clipBehavior: Clip.antiAlias,
       child: ListTile(
+        hoverColor: Colors.transparent,
         title: Text(
           user.name,
           style: const TextStyle(

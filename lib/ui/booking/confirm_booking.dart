@@ -26,7 +26,7 @@ class ConfirmBookingScreen extends StatefulWidget {
 }
 
 class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
-  int _currentBottomNavIndex = 0;
+  final int _currentBottomNavIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +54,7 @@ class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
                     decoration: BoxDecoration(
                       color: const Color(0xFFE2E8F0),
-                      borderRadius: BorderRadius.circular(30),
+                      borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       widget.facilityName,
@@ -69,7 +69,7 @@ class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
                   const Spacer(flex: 2),
 
                   const Text(
-                    'Confirm for your  booking',
+                    'Confirm for your booking',
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
                   ),
 
@@ -142,11 +142,11 @@ class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF16A34A), // Green confirm
+                      backgroundColor: const Color.fromARGB(255, 74, 117, 236), // Green confirm
                       foregroundColor: Colors.white,
                       minimumSize: const Size(double.infinity, 54), // Large size
                       elevation: 0,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                     ),
                     child: const Text('Confirm', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   ),

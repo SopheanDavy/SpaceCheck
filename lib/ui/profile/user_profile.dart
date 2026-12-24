@@ -54,13 +54,12 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color:  Colors.grey),
                       
                     ),
                     child: Row(
                       children: [
-
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -77,7 +76,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                               widget.currentUser.roomNumber,
                               style: const TextStyle(
                                 fontSize: 14,
-                                color: Color(0xFF64748B),
+                                color: Colors.black,
                               ),
                             ),
                           ],
@@ -104,7 +103,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                         '${userBookings.length} Total',
                         style: const TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF64748B),
+                          color: Colors.black,
                         ),
                       ),
                     ],
@@ -168,17 +167,11 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               const SizedBox(height: 6),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: isActive
-                      ? const Color(0xFFDCFCE7)
-                      : const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(8),
-                ),
+              
                 child: Text(
                   isActive ? 'Active' : 'Cancelled',
                   style: TextStyle(
                     fontSize: 11,
-                    fontWeight: FontWeight.bold,
                     color: isActive
                         ? const Color(0xFF16A34A)
                         : const Color(0xFF94A3B8),
@@ -195,9 +188,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 setState(() {
                   _bookingService.cancelBooking(booking.id);
                 });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Booking cancelled')),
-                );
+                
               },
               child: const Text(
                 'Cancel',

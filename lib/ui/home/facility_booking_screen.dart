@@ -37,12 +37,12 @@ class _FacilityBookingScreenState extends State<FacilityBookingScreen> {
   void _selectDate(DateTime date) {
     setState(() {
       _selectedDate = date;
-      _selectedSlot = null; 
+      _selectedSlot = null; //resets the chosen time slot
     });
   }
 
-  Future<void> _pickCustomDate() async {
-    final picked = await showDatePicker(
+  void _pickCustomDate() async { // built-in Flutter function
+    final picked = await showDatePicker(//open calender
       context: context,
       initialDate: _selectedDate,
       firstDate: _today,                                    
@@ -102,6 +102,7 @@ class _FacilityBookingScreenState extends State<FacilityBookingScreen> {
             const Text('Select date for booking',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             const SizedBox(height: 12),
+            //TODO: for select today ....
             Wrap(
               spacing: 10,
               runSpacing: 10,
@@ -222,8 +223,9 @@ class _FacilityBookingScreenState extends State<FacilityBookingScreen> {
             selected ? const Color(0xFF669CE9) : const Color(0xFFF1F5F9),
         foregroundColor: selected ? Colors.white : const Color(0xFF334155),
         minimumSize: const Size(96, 42),
-        elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ).copyWith(
+        elevation: const WidgetStatePropertyAll<double>(0),
       ),
       child: Text(label),
     );
@@ -239,6 +241,7 @@ class _FacilityBookingScreenState extends State<FacilityBookingScreen> {
         child: InkWell(
           onTap: () => setState(() => _selectedSlot = index),
           borderRadius: BorderRadius.circular(16),
+          hoverColor: Colors.transparent,
           child: Container(
             height: 52,
             alignment: Alignment.center,

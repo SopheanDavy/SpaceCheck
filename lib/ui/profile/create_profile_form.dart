@@ -63,7 +63,7 @@ class _CreateProfileFormState extends State<CreateProfileForm> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Text(
-                'Create a new profile',
+                'create a new profile',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -91,7 +91,6 @@ class _CreateProfileFormState extends State<CreateProfileForm> {
                   labelText: 'Room ID',
                   labelStyle: TextStyle(color: Colors.black),
                 ),
-                autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   final roomId = value?.trim() ?? '';
               
